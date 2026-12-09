@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import type { SapphireHouse } from "@/data/sapphireHouses";
 
@@ -29,13 +30,18 @@ export default function ConceptGallery({ houses }: ConceptShowcaseProps) {
 
   useEffect(() => {
     if (lightboxIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeLightbox();
       if (e.key === "ArrowLeft") showPrev();
       if (e.key === "ArrowRight") showNext();
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [lightboxIndex, closeLightbox, showPrev, showNext]);
 
   if (!house || !group) return null;
@@ -50,7 +56,7 @@ export default function ConceptGallery({ houses }: ConceptShowcaseProps) {
   };
 
   const [hero, ...rest] = images;
-  const restCols = rest.length === 1 ? "grid-cols-1" : "grid-cols-2";
+  const restCols = rest.length <= 2 ? "grid-cols-1" : "grid-cols-2";
 
   const tile = (src: string, idx: number, extra = "") => (
     <button
@@ -99,15 +105,6 @@ export default function ConceptGallery({ houses }: ConceptShowcaseProps) {
                   {h.area} <span className="text-gold">sq.ft</span>{" "}
                   <span className="text-sm font-normal text-warm-white/60">({h.series})</span>
                 </span>
-              </span>
-              <span
-                className={`shrink-0 rounded-full border px-3 py-1 text-[11px] font-semibold ${
-                  h.available
-                    ? "border-gold bg-gold/10 text-gold"
-                    : "border-white/20 bg-white/5 text-warm-white/70"
-                }`}
-              >
-                {h.status}
               </span>
             </button>
           );
@@ -174,61 +171,69 @@ export default function ConceptGallery({ houses }: ConceptShowcaseProps) {
         )}
       </div>
 
-      {/* Lightbox */}
-      {lightboxIndex !== null && images[lightboxIndex] && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
-          onClick={closeLightbox}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${houseCode} ${group.title}`}
-        >
-          <div className="relative w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
-            <div className="mb-3 flex items-center justify-between text-xs sm:text-sm text-warm-white/80">
-              <span>
-                {houseCode} · {group.title} ({lightboxIndex + 1} / {images.length})
-              </span>
-              <button
-                type="button"
-                onClick={closeLightbox}
-                className="rounded-full border border-white/20 px-3 py-1 text-xs font-semibold text-warm-white hover:border-gold hover:text-gold"
-              >
-                Close ✕
-              </button>
-            </div>
-
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/15 bg-charcoal">
-              <Image
-                src={images[lightboxIndex]}
-                alt={`${houseCode} ${group.title} – View ${lightboxIndex + 1}`}
-                fill
-                sizes="100vw"
-                className="object-contain"
-                priority
-              />
-            </div>
-
-            {images.length > 1 && (
-              <div className="mt-4 flex items-center justify-between">
+      {/* Lightbox (portaled to document.body to escape section z-10 stacking context) */}
+      {lightboxIndex !== null &&
+        images[lightboxIndex] &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-3 sm:p-6 backdrop-blur-sm"
+            onClick={closeLightbox}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${houseCode} ${group.title}`}
+          >
+            <div
+              className="relative flex max-h-[92dvh] w-full max-w-5xl flex-col"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="mb-3 flex shrink-0 items-center justify-between gap-3 text-xs sm:text-sm text-warm-white/85">
+                <span className="truncate font-medium">
+                  {houseCode} · {group.title} ({lightboxIndex + 1} / {images.length})
+                </span>
                 <button
                   type="button"
-                  onClick={showPrev}
-                  className="rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs sm:text-sm font-semibold text-warm-white hover:border-gold hover:text-gold"
+                  onClick={closeLightbox}
+                  className="shrink-0 rounded-full border border-white/25 bg-white/5 px-3 py-1.5 text-xs font-semibold text-warm-white transition-colors hover:border-gold hover:text-gold"
                 >
-                  ← Previous
-                </button>
-                <button
-                  type="button"
-                  onClick={showNext}
-                  className="rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs sm:text-sm font-semibold text-warm-white hover:border-gold hover:text-gold"
-                >
-                  Next →
+                  Close ✕
                 </button>
               </div>
-            )}
-          </div>
-        </div>
-      )}
+
+              <div className="flex min-h-0 flex-1 items-center justify-center">
+                <Image
+                  src={images[lightboxIndex]}
+                  alt={`${houseCode} ${group.title} – View ${lightboxIndex + 1}`}
+                  width={1600}
+                  height={1000}
+                  sizes="(max-width: 640px) 95vw, (max-width: 1280px) 90vw, 1024px"
+                  className="max-h-[68dvh] w-auto max-w-full rounded-xl border border-white/15 bg-charcoal object-contain sm:max-h-[74dvh] sm:rounded-2xl"
+                  priority
+                />
+              </div>
+
+              {images.length > 1 && (
+                <div className="mt-3 flex shrink-0 items-center justify-between gap-3 sm:mt-4">
+                  <button
+                    type="button"
+                    onClick={showPrev}
+                    className="rounded-full border border-white/20 bg-white/5 px-3.5 py-2 text-xs font-semibold text-warm-white transition-colors hover:border-gold hover:text-gold sm:px-4 sm:text-sm"
+                  >
+                    ← Previous
+                  </button>
+                  <button
+                    type="button"
+                    onClick={showNext}
+                    className="rounded-full border border-white/20 bg-white/5 px-3.5 py-2 text-xs font-semibold text-warm-white transition-colors hover:border-gold hover:text-gold sm:px-4 sm:text-sm"
+                  >
+                    Next →
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

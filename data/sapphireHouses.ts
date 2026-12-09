@@ -37,7 +37,6 @@ export const sapphireHouses: SapphireHouse[] = [
         id: "living",
         title: "Living & Dining",
         images: [
-          "/images/sapphire-concepts/f1-living-1.webp",
           "/images/sapphire-concepts/f1-living-2.webp",
           "/images/sapphire-concepts/f1-living-3.webp",
           "/images/sapphire-concepts/f1-living-4.webp",
@@ -48,7 +47,6 @@ export const sapphireHouses: SapphireHouse[] = [
         id: "b1",
         title: "Bedroom 1",
         images: [
-          "/images/sapphire-concepts/f1-b1-1.webp",
           "/images/sapphire-concepts/f1-b1-2.webp",
           "/images/sapphire-concepts/f1-b1-3.webp",
           "/images/sapphire-concepts/f1-b1-4.webp",
@@ -58,7 +56,6 @@ export const sapphireHouses: SapphireHouse[] = [
         id: "b2",
         title: "Bedroom 2",
         images: [
-          "/images/sapphire-concepts/f1-b2-1.webp",
           "/images/sapphire-concepts/f1-b2-2.webp",
           "/images/sapphire-concepts/f1-b2-3.webp",
           "/images/sapphire-concepts/f1-b2-4.webp",
@@ -68,7 +65,6 @@ export const sapphireHouses: SapphireHouse[] = [
         id: "b3",
         title: "Bedroom 3",
         images: [
-          "/images/sapphire-concepts/f1-b3-1.webp",
           "/images/sapphire-concepts/f1-b3-2.webp",
           "/images/sapphire-concepts/f1-b3-3.webp",
           "/images/sapphire-concepts/f1-b3-4.webp",
@@ -93,7 +89,6 @@ export const sapphireHouses: SapphireHouse[] = [
         id: "living",
         title: "Living & Dining",
         images: [
-          "/images/sapphire-concepts/f2-living-1.webp",
           "/images/sapphire-concepts/f2-living-2.webp",
           "/images/sapphire-concepts/f2-living-3.webp",
           "/images/sapphire-concepts/f2-living-4.webp",
@@ -104,7 +99,6 @@ export const sapphireHouses: SapphireHouse[] = [
         id: "b1",
         title: "Bedroom 1",
         images: [
-          "/images/sapphire-concepts/f2-b1-1.webp",
           "/images/sapphire-concepts/f2-b1-2.webp",
           "/images/sapphire-concepts/f2-b1-3.webp",
         ],
