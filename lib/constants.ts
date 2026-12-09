@@ -20,8 +20,12 @@ export const NAV_LINKS = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Projects", href: "/projects" },
-  { label: "Signature Sapphire", href: "/signature-sapphire" },
   { label: "Contact", href: "/contact" },
+] as const;
+
+export const ON_SALE_LINKS = [
+  { label: "Signature Sapphire", href: "/signature-sapphire" },
+  { label: "Mala's Kalpa", href: "/malas-kalpa" },
 ] as const;
 
 export const STATS = [

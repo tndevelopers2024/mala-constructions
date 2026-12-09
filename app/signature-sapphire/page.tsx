@@ -3,10 +3,12 @@ import HeroSection from "@/components/HeroSection";
 import SectionHeading from "@/components/SectionHeading";
 import SpecsExplorer from "./SpecsExplorer";
 import InquiryForm from "./InquiryForm";
+import ConceptGallery from "./ConceptGallery";
 import SignatureCarousel from "@/components/SignatureCarousel";
 import Image from "next/image";
 import Link from "next/link";
 import { optimizeCloudinaryUrl } from "@/lib/cloudinary";
+import { sapphireHouses, type SapphireHouse } from "@/data/sapphireHouses";
 
 export const metadata: Metadata = {
   title: "Signature Sapphire | Premium 3BHK Homes in Kolathur",
@@ -367,6 +369,65 @@ export default function SignatureSapphirePage() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Concept Designs – House Types */}
+      <section id="concept-designs" className="relative overflow-hidden bg-charcoal py-16 md:py-20">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--color-gold)_0%,_transparent_55%)] opacity-[0.06]" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            title="Concept Designs"
+            subtitle="Explore how each residence type is planned and styled before it is built."
+            light
+          />
+
+          <div className="mt-10 rounded-3xl border border-white/10 bg-white/[0.02] p-4 sm:p-6">
+            <ConceptGallery houses={sapphireHouses} />
+          </div>
+
+          {/* Side-by-Side Comparison */}
+          <div id="compare" className="mt-12">
+            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-warm-white mb-2">
+              House Type <span className="text-gold">Comparison</span>
+            </h3>
+            <p className="text-sm text-warm-white/60 mb-6">
+              Both residence types compared side by side.
+            </p>
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+              <div className="grid grid-cols-3 border-b border-white/10 bg-white/[0.04] text-warm-white">
+                <div className="p-2.5 sm:p-3.5 text-xs sm:text-sm text-warm-white/50">Detail</div>
+                {sapphireHouses.map((h) => (
+                  <div key={h.id} className="p-2.5 sm:p-3.5 font-serif font-bold text-gold text-sm sm:text-lg">
+                    {h.area} sq.ft
+                  </div>
+                ))}
+              </div>
+              {[
+                { label: "Brochure Code", get: (h: SapphireHouse) => h.code },
+                { label: "Series", get: (h: SapphireHouse) => h.series },
+                { label: "Configuration", get: (h: SapphireHouse) => h.config },
+                { label: "Toilets", get: (h: SapphireHouse) => h.toilets },
+                { label: "UDS", get: (h: SapphireHouse) => `${h.uds} sq.ft` },
+                { label: "Facing", get: (h: SapphireHouse) => h.facing },
+                { label: "Status", get: (h: SapphireHouse) => h.status },
+              ].map((row, i) => (
+                <div
+                  key={row.label}
+                  className={`grid grid-cols-3 text-xs sm:text-sm border-b border-white/5 last:border-b-0 ${
+                    i % 2 ? "bg-white/[0.02]" : ""
+                  }`}
+                >
+                  <div className="p-2.5 sm:p-3.5 font-semibold text-warm-white">{row.label}</div>
+                  {sapphireHouses.map((h) => (
+                    <div key={h.id} className="p-2.5 sm:p-3.5 text-warm-white/75 break-words">
+                      {row.get(h)}
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import HeroSection from "@/components/HeroSection";
 import SectionHeading from "@/components/SectionHeading";
 import Timeline from "./Timeline";
+import TeamSection from "./TeamSection";
 
 export const metadata: Metadata = {
   title: "About Us | MALA Constructions",
@@ -86,8 +87,21 @@ export default function AboutPage() {
 
 
 
+      {/* Leadership Team */}
+      <section className="section-padding relative overflow-hidden bg-gradient-to-b from-warm-white via-[#f7f3e8] to-warm-white">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(201,168,76,0.12),_transparent_55%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_rgba(201,168,76,0.09),_transparent_55%)]" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            title="Our Leadership"
+            subtitle="Built on experience. Driven by vision. United by values."
+          />
+          <TeamSection />
+        </div>
+      </section>
+
       {/* Vision */}
-      <section className="section-padding bg-warm-white">
+      <section className="section-padding bg-warm-white border-t border-gold/15">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <SectionHeading
             title="Vision for the Future"

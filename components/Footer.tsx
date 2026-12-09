@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { CONTACT, NAV_LINKS } from "@/lib/constants";
+import { CONTACT, NAV_LINKS, ON_SALE_LINKS } from "@/lib/constants";
 
 export default function Footer() {
   return (
@@ -30,7 +30,7 @@ export default function Footer() {
           <div>
             <h3 className="text-gold font-serif text-lg mb-6">Quick Links</h3>
             <ul className="space-y-3">
-              {NAV_LINKS.map((link) => (
+              {[...NAV_LINKS.slice(0, 4), ...ON_SALE_LINKS, ...NAV_LINKS.slice(4)].map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}

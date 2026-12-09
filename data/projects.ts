@@ -145,7 +145,7 @@ export const completedProjects: Project[] = [
     type: "Residential",
     status: "completed",
     gradient: "from-slate-700 to-slate-500",
-    image: "https://res.cloudinary.com/rlokioxu/image/upload/v1786363332/alex-tyson-hdaxzewxuus-unsplash-by-mala-constructions_huxhxh.jpg",
+    image: "/images/projects/luke-thomas-residence-by-mala-constructions.jpg",
     description: "Contemporary home with elegant design",
   },
   {
@@ -239,16 +239,6 @@ export const completedProjects: Project[] = [
     description: "Flagship residential apartment complex in Kolathur",
   },
   {
-    id: "pradeep-residence",
-    title: "Mr. Pradeep's Residence",
-    location: "Villivakkam",
-    type: "Residential",
-    status: "completed",
-    gradient: "from-violet-800 to-violet-600",
-    image: "https://res.cloudinary.com/rlokioxu/image/upload/v1786358935/Mr.Pradeep_Residence_pywdqw.jpg",
-    description: "Private residence in Villivakkam",
-  },
-  {
     id: "anjugam-nagar-residence",
     title: "Mr. Praveen's Residence",
     location: "Anjugam Nagar",
@@ -258,16 +248,7 @@ export const completedProjects: Project[] = [
     image: "https://res.cloudinary.com/rlokioxu/image/upload/v1786358936/Mr.Praveen_Residence_ltmsgd.jpg",
     description: "Private residence in Anjugam Nagar",
   },
-  {
-    id: "ram-hari-residence",
-    title: "Mr. Ram & Mr. Hari's Residence",
-    location: "Edappalayam",
-    type: "Residential",
-    status: "completed",
-    gradient: "from-violet-800 to-violet-600",
-    image: "https://res.cloudinary.com/rlokioxu/image/upload/v1786358938/Mr.Ram_Mr.Hari_residence_tgsngl.jpg", // Add the residence image URL
-    description: "Private residence in Edappalayam",
-  },
+
   {
     id: "vijaya-residence",
     title: "Mrs. Vijaya's Residence",
@@ -288,26 +269,7 @@ export const completedProjects: Project[] = [
     image: "https://res.cloudinary.com/rlokioxu/image/upload/v1786358944/Mr.Subash_residence_orsw1b.jpg", // Add the residence image URL
     description: "Private residence in Apparov Garden, Thiru Vi Ka Nagar",
   },
-  {
-    id: "ramesh-pathara-residence",
-    title: "Mr. Ramesh Pathara's Residence",
-    location: "Chinnaswamy Nagar, Mathur",
-    type: "Residential",
-    status: "completed",
-    gradient: "from-violet-800 to-violet-600",
-    image: "https://res.cloudinary.com/rlokioxu/image/upload/v1786358939/Mr.Ramesh_Pathara_residence_ahkqz8.jpg", // Add the residence image URL
-    description: "Private residence in Chinnaswamy Nagar, Mathur",
-  },
-  {
-    id: "malas-kalpa",
-    title: "Mala's Kalpa – 8-Potion Apartment",
-    location: "MMDA, Mathur",
-    type: "Residential",
-    status: "completed",
-    gradient: "from-violet-800 to-violet-600",
-    image: "https://res.cloudinary.com/rlokioxu/image/upload/v1786358928/Mala_s_Kalpa_onbzlv.jpg", // Add the apartment image URL
-    description: "Residential apartment complex with 8 units in MMDA, Mathur",
-  },
+
   {
     id: "cadence-academy",
     title: "The Cadence Academy",
@@ -510,6 +472,46 @@ export const ongoingProjects: Project[] = [
     gradient: "from-emerald-800 to-emerald-600",
     image: "https://res.cloudinary.com/rlokioxu/image/upload/v1786358937/Mr.Rajesh_residence_rtj5v7.jpg",
     description: "Custom-designed home with spacious interiors and modern amenities",
+  },
+  {
+    id: "pradeep-residence",
+    title: "Mr. Pradeep's Residence",
+    location: "Villivakkam",
+    type: "Residential",
+    status: "ongoing",
+    gradient: "from-violet-800 to-violet-600",
+    image: "https://res.cloudinary.com/rlokioxu/image/upload/v1786358935/Mr.Pradeep_Residence_pywdqw.jpg",
+    description: "Private residence in Villivakkam",
+  },
+  {
+    id: "ram-hari-residence",
+    title: "Mr. Ram & Mr. Hari's Residence",
+    location: "Edappalayam",
+    type: "Residential",
+    status: "ongoing",
+    gradient: "from-violet-800 to-violet-600",
+    image: "https://res.cloudinary.com/rlokioxu/image/upload/v1786358938/Mr.Ram_Mr.Hari_residence_tgsngl.jpg", // Add the residence image URL
+    description: "Private residence in Edappalayam",
+  },
+  {
+    id: "ramesh-pathara-residence",
+    title: "Mr. Ramesh Pathara's Residence",
+    location: "Chinnaswamy Nagar, Mathur",
+    type: "Residential",
+    status: "ongoing",
+    gradient: "from-violet-800 to-violet-600",
+    image: "https://res.cloudinary.com/rlokioxu/image/upload/v1786358939/Mr.Ramesh_Pathara_residence_ahkqz8.jpg", // Add the residence image URL
+    description: "Private residence in Chinnaswamy Nagar, Mathur",
+  },
+  {
+    id: "malas-kalpa",
+    title: "Mala's Kalpa – 8-Potion Apartment",
+    location: "MMDA, Mathur",
+    type: "Residential",
+    status: "ongoing",
+    gradient: "from-violet-800 to-violet-600",
+    image: "https://res.cloudinary.com/rlokioxu/image/upload/v1786358928/Mala_s_Kalpa_onbzlv.jpg", // Add the apartment image URL
+    description: "Residential apartment complex with 8 units in MMDA, Mathur",
   },
 
   // {
