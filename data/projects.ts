@@ -411,6 +411,26 @@ export const completedProjects: Project[] = [
     description: "Old age home built for the Church of Nazarene in Alamadhi",
   },
   {
+    id: "ram-hari-residence",
+    title: "Mr. Ram & Mr. Hari's Residence",
+    location: "Edappalayam",
+    type: "Residential",
+    status: "completed",
+    gradient: "from-violet-800 to-violet-600",
+    image: "https://res.cloudinary.com/rlokioxu/image/upload/v1786358938/Mr.Ram_Mr.Hari_residence_tgsngl.jpg", // Add the residence image URL
+    description: "Private residence in Edappalayam",
+  },
+  {
+    id: "ramesh-pathara-residence",
+    title: "Mr. Ramesh Pathara's Residence",
+    location: "Chinnaswamy Nagar, Mathur",
+    type: "Residential",
+    status: "completed",
+    gradient: "from-violet-800 to-violet-600",
+    image: "https://res.cloudinary.com/rlokioxu/image/upload/v1786358939/Mr.Ramesh_Pathara_residence_ahkqz8.jpg", // Add the residence image URL
+    description: "Private residence in Chinnaswamy Nagar, Mathur",
+  },
+  {
     id: "periyar-nagar-commercial-project",
     title: "Commercial Project in Periyar Nagar",
     location: "Opposite Thiruvallur Kalyana Mandapam, Periyar Nagar",
@@ -483,26 +503,7 @@ export const ongoingProjects: Project[] = [
     image: "https://res.cloudinary.com/rlokioxu/image/upload/v1786358935/Mr.Pradeep_Residence_pywdqw.jpg",
     description: "Private residence in Villivakkam",
   },
-  {
-    id: "ram-hari-residence",
-    title: "Mr. Ram & Mr. Hari's Residence",
-    location: "Edappalayam",
-    type: "Residential",
-    status: "ongoing",
-    gradient: "from-violet-800 to-violet-600",
-    image: "https://res.cloudinary.com/rlokioxu/image/upload/v1786358938/Mr.Ram_Mr.Hari_residence_tgsngl.jpg", // Add the residence image URL
-    description: "Private residence in Edappalayam",
-  },
-  {
-    id: "ramesh-pathara-residence",
-    title: "Mr. Ramesh Pathara's Residence",
-    location: "Chinnaswamy Nagar, Mathur",
-    type: "Residential",
-    status: "ongoing",
-    gradient: "from-violet-800 to-violet-600",
-    image: "https://res.cloudinary.com/rlokioxu/image/upload/v1786358939/Mr.Ramesh_Pathara_residence_ahkqz8.jpg", // Add the residence image URL
-    description: "Private residence in Chinnaswamy Nagar, Mathur",
-  },
+
   {
     id: "malas-kalpa",
     title: "Mala's Kalpa – 8-Potion Apartment",
@@ -513,7 +514,26 @@ export const ongoingProjects: Project[] = [
     image: "https://res.cloudinary.com/rlokioxu/image/upload/v1786358928/Mala_s_Kalpa_onbzlv.jpg", // Add the apartment image URL
     description: "Residential apartment complex with 8 units in MMDA, Mathur",
   },
-
+  {
+    id: "malas-signature-sapphire",
+    title: "Mala's Signature & Mala's Sapphire",
+    location: "Kolathur, Chennai",
+    type: "Residential",
+    status: "ongoing",
+    gradient: "from-blue-800 to-blue-600",
+    image: "https://res.cloudinary.com/rlokioxu/image/upload/v1786524639/Sapphire_-_1_seswb4.jpg",
+    description: "Residential apartment projects featuring modern architectural design in Kolathur, Chennai.",
+  },
+  {
+    id: "padhmanaban-residency",
+    title: "Mr. Padhmanaban – Residential & Commercial",
+    location: "Poombuhar Nagar, Chennai",
+    type: "Commercial & Residential",
+    status: "ongoing",
+    gradient: "from-amber-800 to-amber-600",
+    image: "/images/projects/padhmanaban-residency-by-mala-constructions.jpg",
+    description: "Residential and commercial building project in Poombuhar Nagar, Chennai.",
+  },
   // {
   //   id: "thomas-apartments",
   //   title: "Mr. Thomas Apartments",

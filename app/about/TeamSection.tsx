@@ -55,8 +55,8 @@ const teamMembers: TeamMember[] = [
     ],
   },
   {
-    id: "sabarish-manikandan",
-    name: "Sabarish Manikandan",
+    id: "mr-sabarish-manikandan",
+    name: "Mr. Sabarish Manikandan",
     role: "Managing Director & CEO",
     summary:
       "Leading innovation, diversification and next-generation growth.",
