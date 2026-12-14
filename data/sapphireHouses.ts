@@ -31,7 +31,7 @@ export const sapphireHouses: SapphireHouse[] = [
     toilets: "3",
     facing: "East Facing",
     uds: "485",
-    floorPlan: "/images/blue-print/elite-series-f1-by-mala-constructions.webp",
+    floorPlan: "/images/blue-print/elite-series-f1-floor-plan.jpg",
     concept: [
       {
         id: "living",
@@ -83,7 +83,7 @@ export const sapphireHouses: SapphireHouse[] = [
     toilets: "3",
     facing: "East Facing",
     uds: "516",
-    floorPlan: "/images/blue-print/elite-series-f2-by-mala-constructions.webp",
+    floorPlan: "/images/blue-print/elite-series-f2-floor-plan.jpg",
     concept: [
       {
         id: "living",

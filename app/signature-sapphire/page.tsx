@@ -56,7 +56,7 @@ const floorPlans = [
     toilets: "3",
     status: "Sold Out",
     image:
-      "/images/blue-print/elite-series-f1-by-mala-constructions.png",
+      "/images/blue-print/elite-series-f1-floor-plan.jpg",
     details: [
       "East Facing",
       "UDS: 485 sq.ft",
@@ -71,7 +71,7 @@ const floorPlans = [
     toilets: "3",
     status: "1 Unit Available",
     image:
-      "/images/blue-print/elite-series-f2-by-mala-constructions.webp",
+      "/images/blue-print/elite-series-f2-floor-plan.jpg",
     details: [
       "East Facing",
       "UDS: 516 sq.ft",
@@ -415,9 +415,8 @@ export default function SignatureSapphirePage() {
               ].map((row, i) => (
                 <div
                   key={row.label}
-                  className={`grid grid-cols-3 text-xs sm:text-sm border-b border-white/5 last:border-b-0 ${
-                    i % 2 ? "bg-white/[0.02]" : ""
-                  }`}
+                  className={`grid grid-cols-3 text-xs sm:text-sm border-b border-white/5 last:border-b-0 ${i % 2 ? "bg-white/[0.02]" : ""
+                    }`}
                 >
                   <div className="p-2.5 sm:p-3.5 font-semibold text-warm-white">{row.label}</div>
                   {sapphireHouses.map((h) => (
